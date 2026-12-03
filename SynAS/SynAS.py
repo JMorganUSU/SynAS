@@ -101,7 +101,7 @@ class dispatcher(object):
                 new_sample = self.data.iloc[:,samples[i]]
                 if last_val in new_sample.values:
                     ix_start = new_sample[new_sample == last_val].index[0]
-                    d = d.append(new_sample.loc[ix_start:])
+                    d = pd.concat([d, new_sample.loc[ix_start:]])
             len_d = len(d)
             i += 1
         self.i = i
